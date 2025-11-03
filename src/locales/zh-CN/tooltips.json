@@ -1,0 +1,24 @@
+{
+  "bot": {
+    "online": "机器人在线并已连接",
+    "offline": "机器人离线或断开连接",
+    "autoRefresh": "启用自动数据刷新",
+    "editBot": "编辑机器人设置",
+    "deleteBot": "从列表中移除机器人",
+    "loginAgain": "重新登录此机器人"
+  },
+  "layout": {
+    "resetLayout": "将当前页面布局重置为默认值",
+    "lockLayout": "锁定布局以防止意外更改"
+  },
+  "theme": {
+    "toggleNightMode": "在明亮和暗黑主题之间切换"
+  },
+  "confirmDialog": {
+    "deactivated": "确认对话框已停用，强制退出将立即执行。请小心。"
+  },
+  "logs": {
+    "reloadLogs": "重新加载日志",
+    "scrollToBottom": "滚动到底部"
+  }
+}

@@ -2,6 +2,7 @@
 import type { GridItemData } from '@/types';
 
 const botStore = useBotStore();
+const { t: $t } = useI18n();
 
 const layoutStore = useLayoutStore();
 const currentBreakpoint = ref('');
@@ -101,7 +102,11 @@ onMounted(async () => {
         :min-h="4"
         drag-allow-from=".drag-header"
       >
-        <DraggableContainer :header="`Profit over time ${botStore.botCount > 1 ? 'combined' : ''}`">
+        <DraggableContainer
+          :header="
+            `${$t('dashboard.profitOverTime')} ${botStore.botCount > 1 ? $t('dashboard.combined') : ''}`
+          "
+        >
           <PeriodBreakdown multi-bot-view />
         </DraggableContainer>
       </GridItem>
@@ -116,7 +121,7 @@ onMounted(async () => {
         :min-h="4"
         drag-allow-from=".drag-header"
       >
-        <DraggableContainer header="Bot comparison">
+        <DraggableContainer :header="$t('dashboard.botComparison')">
           <BotComparisonList />
         </DraggableContainer>
       </GridItem>
@@ -134,11 +139,8 @@ onMounted(async () => {
         <DraggableContainer>
           <template #header>
             <div class="flex justify-content-center">
-              Open Trades
-              <InfoBox
-                class="ms-2"
-                hint="Open trades of all selected bots. Click on a trade to go to the trade page for that trade/bot."
-              />
+              {{ $t('dashboard.openTrades') }}
+              <InfoBox class="ms-2" :hint="$t('dashboard.openTradesHint')" />
             </div>
           </template>
           <TradeList active-trades :trades="botStore.allOpenTradesSelectedBots" multi-bot-view />
@@ -155,7 +157,7 @@ onMounted(async () => {
         :min-h="4"
         drag-allow-from=".drag-header"
       >
-        <DraggableContainer header="Cumulative Profit">
+        <DraggableContainer :header="$t('dashboard.cumulativeProfit')">
           <CumProfitChart
             :trades="botStore.allTradesSelectedBots"
             :open-trades="botStore.allOpenTradesSelectedBots"
@@ -177,11 +179,8 @@ onMounted(async () => {
         <DraggableContainer>
           <template #header>
             <div class="flex justify-content-center">
-              Closed Trades
-              <InfoBox
-                class="ms-2"
-                hint="Closed trades for all selected bots. Click on a trade to go to the trade page for that trade/bot."
-              />
+              {{ $t('dashboard.closedTrades') }}
+              <InfoBox class="ms-2" :hint="$t('dashboard.closedTradesHint')" />
             </div>
           </template>
           <TradeList
@@ -203,7 +202,7 @@ onMounted(async () => {
         :min-h="4"
         drag-allow-from=".drag-header"
       >
-        <DraggableContainer header="Profit Distribution">
+        <DraggableContainer :header="$t('dashboard.profitDistribution')">
           <ProfitDistributionChart :trades="botStore.allTradesSelectedBots" :show-title="false" />
         </DraggableContainer>
       </GridItem>
@@ -218,7 +217,7 @@ onMounted(async () => {
         :min-h="4"
         drag-allow-from=".drag-header"
       >
-        <DraggableContainer header="Trades Log">
+        <DraggableContainer :header="$t('dashboard.tradesLog')">
           <TradesLogChart :trades="botStore.allTradesSelectedBots" :show-title="false" />
         </DraggableContainer>
       </GridItem>

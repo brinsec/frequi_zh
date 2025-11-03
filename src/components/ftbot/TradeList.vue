@@ -21,18 +21,19 @@ const props = withDefaults(
     emptyText?: string;
   }>(),
   {
-    title: 'Trades',
+    title: '',
     stakeCurrency: '',
     activeTrades: false,
     showFilter: false,
     multiBotView: false,
-    emptyText: 'No Trades to show.',
+    emptyText: '',
   },
 );
 
 const botStore = useBotStore();
 const router = useRouter();
 const settingsStore = useSettingsStore();
+const { t: $t } = useI18n();
 const currentPage = ref(1);
 const selectedItem = ref();
 const filterText = ref('');
@@ -49,43 +50,55 @@ function formatPriceWithDecimals(price: number) {
   return formatPrice(price, botStore.activeBot.stakeCurrencyDecimals);
 }
 
-const tableFields = ref([
-  { field: 'trade_id', header: 'ID' },
-  { field: 'pair', header: 'Pair' },
-  { field: 'amount', header: 'Amount' },
-  props.activeTrades
-    ? { field: 'stake_amount', header: 'Stake amount' }
-    : { field: 'max_stake_amount', header: 'Total stake amount' },
-  {
-    field: 'open_rate',
-    header: 'Open rate',
-  },
-  {
-    field: props.activeTrades ? 'current_rate' : 'close_rate',
-    header: props.activeTrades ? 'Current rate' : 'Close rate',
-  },
-  {
-    field: 'profit',
-    header: props.activeTrades ? 'Current profit %' : 'Profit %',
-  },
-  { field: 'open_timestamp', header: 'Open date' },
-  ...(props.activeTrades
-    ? [{ field: 'actions', header: '' }]
-    : [
-        { field: 'close_timestamp', header: 'Close date' },
-        { field: 'exit_reason', header: 'Close Reason' },
-      ]),
-]);
+const tableFields = computed(() => {
+  const fields = [
+    { field: 'trade_id', header: $t('tradeList.columns.id') },
+    { field: 'pair', header: $t('tradeList.columns.pair') },
+    { field: 'amount', header: $t('tradeList.columns.amount') },
+    props.activeTrades
+      ? { field: 'stake_amount', header: $t('tradeList.columns.stakeAmount') }
+      : { field: 'max_stake_amount', header: $t('tradeList.columns.totalStakeAmount') },
+    {
+      field: 'open_rate',
+      header: $t('tradeList.columns.openRate'),
+    },
+    {
+      field: props.activeTrades ? 'current_rate' : 'close_rate',
+      header: props.activeTrades
+        ? $t('tradeList.columns.currentRate')
+        : $t('tradeList.columns.closeRate'),
+    },
+    {
+      field: 'profit',
+      header: props.activeTrades
+        ? $t('tradeList.columns.currentProfit')
+        : $t('tradeList.columns.profit'),
+    },
+    { field: 'open_timestamp', header: $t('tradeList.columns.openDate') },
+    ...(props.activeTrades
+      ? [{ field: 'actions', header: '' }]
+      : [
+          { field: 'close_timestamp', header: $t('tradeList.columns.closeDate') },
+          { field: 'exit_reason', header: $t('tradeList.columns.closeReason') },
+        ]),
+  ];
 
-if (props.multiBotView) {
-  tableFields.value.unshift({ field: 'botName', header: 'Bot' });
-}
+  if (props.multiBotView) {
+    fields.unshift({ field: 'botName', header: $t('tradeList.columns.bot') });
+  }
+
+  return fields;
+});
 
 const feOrderType = ref<string | undefined>(undefined);
 function forceExitHandler(item: Trade, ordertype: string | undefined = undefined) {
   feTrade.value = item;
   confirmExitValue.value = ModalReasons.forceExit;
-  confirmExitText.value = `Really exit trade ${item.trade_id} (Pair ${item.pair}) using ${ordertype} Order?`;
+  confirmExitText.value = $t('trading.dialog.forceExitTrade', {
+    tradeId: item.trade_id,
+    pair: item.pair,
+    orderType: ordertype,
+  });
   feOrderType.value = ordertype;
   if (settingsStore.confirmDialog === true) {
     removeTradeVisible.value = true;

@@ -348,14 +348,14 @@ export function createBotSubStore(botId: string, botName: string) {
       async deleteLock(lockid: string) {
         try {
           const res = await api.delete<LockResponse>(`/locks/${lockid}`);
-          showAlert(`Deleted Lock ${lockid}.`);
+          showAlert('errors.lock.deleteSuccess', 'success', '', { lockid });
           this.currentLocks = res.data;
           return Promise.resolve(res);
         } catch (error) {
           if (axios.isAxiosError(error)) {
             console.error(error.response);
           }
-          showAlert(`Failed to delete lock ${lockid}`, 'error');
+          showAlert('errors.lock.deleteFailed', 'error', '', { lockid });
           return Promise.reject(error);
         }
       },
@@ -440,8 +440,12 @@ export function createBotSubStore(botId: string, botName: string) {
             this.historyStatus = LoadingStatus.error;
             if (axios.isAxiosError(err)) {
               console.error(err.response);
-              const errMsg = err.response?.data?.detail ?? 'Error fetching history';
-              showAlert(errMsg, 'error');
+              const detail = err.response?.data?.detail;
+              if (detail) {
+                showAlert('errors.history.fetchErrorDetail', 'error', '', { detail });
+              } else {
+                showAlert('errors.history.fetchError', 'error');
+              }
             }
 
             return new Promise((resolve, reject) => {
@@ -501,8 +505,12 @@ export function createBotSubStore(botId: string, botName: string) {
           console.error(error);
           if (axios.isAxiosError(error)) {
             console.error(error.response);
-            const errMsg = error.response?.data?.detail ?? 'Error fetching history';
-            showAlert(errMsg, 'warn');
+            const detail = error.response?.data?.detail;
+            if (detail) {
+              showAlert('errors.history.fetchErrorDetail', 'warn', '', { detail });
+            } else {
+              showAlert('errors.history.fetchError', 'warn');
+            }
           }
           return Promise.reject(error);
         }
@@ -762,7 +770,7 @@ export function createBotSubStore(botId: string, botName: string) {
           if (axios.isAxiosError(error)) {
             console.error(error.response);
           }
-          showAlert('Error starting bot.', 'error');
+          showAlert('errors.bot.startFailed', 'error');
           return Promise.reject(error);
         }
       },
@@ -778,7 +786,7 @@ export function createBotSubStore(botId: string, botName: string) {
           if (axios.isAxiosError(error)) {
             console.error(error.response);
           }
-          showAlert('Error stopping bot.', 'error');
+          showAlert('errors.bot.stopFailed', 'error');
           return Promise.reject(error);
         }
       },
@@ -794,7 +802,7 @@ export function createBotSubStore(botId: string, botName: string) {
           if (axios.isAxiosError(error)) {
             console.error(error.response);
           }
-          showAlert('Error calling stopbuy.', 'error');
+          showAlert('errors.bot.stopBuyFailed', 'error');
           return Promise.reject(error);
         }
       },
@@ -811,20 +819,25 @@ export function createBotSubStore(botId: string, botName: string) {
           if (axios.isAxiosError(error)) {
             console.error(error.response);
           }
-          showAlert('Error reloading.', 'error');
+          showAlert('errors.bot.reloadFailed', 'error');
           return Promise.reject(error);
         }
       },
       async deleteTrade(tradeid: string) {
         try {
           const res = await api.delete<DeleteTradeResponse>(`/trades/${tradeid}`);
-          showAlert(res.data.result_msg ? res.data.result_msg : `Deleted Trade ${tradeid}`);
+          showAlert(
+            res.data.result_msg ? res.data.result_msg : 'errors.trade.deleteSuccess',
+            'success',
+            '',
+            { tradeid },
+          );
           return Promise.resolve(res);
         } catch (error) {
           if (axios.isAxiosError(error)) {
             console.error(error.response);
           }
-          showAlert(`Failed to delete trade ${tradeid}`, 'error');
+          showAlert('errors.trade.deleteFailed', 'error', '', { tradeid });
           return Promise.reject(error);
         }
       },
@@ -832,14 +845,17 @@ export function createBotSubStore(botId: string, botName: string) {
         try {
           const res = await api.delete<DeleteTradeResponse>(`/trades/${tradeid}/open-order`);
           showAlert(
-            res.data.result_msg ? res.data.result_msg : `Canceled open order for ${tradeid}`,
+            res.data.result_msg ? res.data.result_msg : 'errors.trade.cancelSuccess',
+            'success',
+            '',
+            { tradeid },
           );
           return Promise.resolve(res);
         } catch (error) {
           if (axios.isAxiosError(error)) {
             console.error(error.response);
           }
-          showAlert(`Failed to cancel open order ${tradeid}`, 'error');
+          showAlert('errors.trade.cancelFailed', 'error', '', { tradeid });
           return Promise.reject(error);
         }
       },
@@ -851,7 +867,7 @@ export function createBotSubStore(botId: string, botName: string) {
           if (axios.isAxiosError(error)) {
             console.error(error.response);
           }
-          showAlert(`Failed to reload trade ${tradeid}`, 'error');
+          showAlert('errors.trade.reloadFailed', 'error', '', { tradeid });
           return Promise.reject(error);
         }
       },
@@ -869,13 +885,13 @@ export function createBotSubStore(botId: string, botName: string) {
             '/forcesell',
             payload,
           );
-          showAlert(`Exit order for ${payload.tradeid} created`, 'success');
+          showAlert('errors.trade.exitSuccess', 'success', '', { tradeid: payload.tradeid });
           return Promise.resolve(res);
         } catch (error) {
           if (axios.isAxiosError(error)) {
             console.error(error.response);
           }
-          showAlert(`Failed to create exit order for ${payload.tradeid}`, 'error');
+          showAlert('errors.trade.exitFailed', 'error', '', { tradeid: payload.tradeid });
           return Promise.reject(error);
         }
       },
@@ -887,13 +903,14 @@ export function createBotSubStore(botId: string, botName: string) {
               ForceEnterPayload,
               AxiosResponse<StatusResponse | TradeResponse>
             >('/forcebuy', payload);
-            showAlert(`Order for ${payload.pair} created.`, 'success');
+            showAlert('errors.trade.entrySuccess', 'success', '', { pair: payload.pair });
 
             return Promise.resolve(res);
           } catch (error) {
             if (axios.isAxiosError(error)) {
               console.error(error.response);
-              showAlert(`Error occured entering: '${error.response?.data?.error}'`, 'error');
+              const errorMsg = error.response?.data?.error || 'Unknown error';
+              showAlert('errors.trade.entryFailed', 'error', '', { error: errorMsg });
             }
             return Promise.reject(error);
           }
@@ -915,22 +932,22 @@ export function createBotSubStore(botId: string, botName: string) {
             if (result.data.errors && Object.keys(result.data.errors).length !== 0) {
               const { errors } = result.data;
               Object.keys(errors).forEach((pair) => {
-                showAlert(
-                  `Error while adding pair ${pair} to Blacklist: ${errors[pair]?.error_msg}`,
-                  'error',
-                );
+                showAlert('errors.blacklist.addPairError', 'error', '', {
+                  pair,
+                  error_msg: errors[pair]?.error_msg || 'Unknown error',
+                });
               });
             } else {
-              showAlert(`Pair ${payload.blacklist} added.`);
+              showAlert('errors.blacklist.addSuccess', 'success', '', {
+                blacklist: payload.blacklist,
+              });
             }
             return Promise.resolve(result.data);
           } catch (error) {
             if (axios.isAxiosError(error)) {
               console.error(error.response);
-              showAlert(
-                `Error occured while adding pairs to Blacklist: '${error.response?.data?.error}'`,
-                'error',
-              );
+              const errorMsg = error.response?.data?.error || 'Unknown error';
+              showAlert('errors.blacklist.addError', 'error', '', { error: errorMsg });
             }
 
             return Promise.reject(error);
@@ -961,22 +978,22 @@ export function createBotSubStore(botId: string, botName: string) {
             if (result.data.errors && Object.keys(result.data.errors).length !== 0) {
               const { errors } = result.data;
               Object.keys(errors).forEach((pair) => {
-                showAlert(
-                  `Error while removing pair ${pair} from Blacklist: ${errors[pair]?.error_msg}`,
-                  'error',
-                );
+                showAlert('errors.blacklist.removePairError', 'error', '', {
+                  pair,
+                  error_msg: errors[pair]?.error_msg || 'Unknown error',
+                });
               });
             } else {
-              showAlert(`Pair ${blacklistPairs} removed.`);
+              showAlert('errors.blacklist.removeSuccess', 'success', '', {
+                pairs: blacklistPairs.join(', '),
+              });
             }
             return Promise.resolve(result.data);
           } catch (error) {
             if (axios.isAxiosError(error)) {
               console.error(error.response);
-              showAlert(
-                `Error occured while removing pairs from Blacklist: '${error.response?.data?.error}'`,
-                'error',
-              );
+              const errorMsg = error.response?.data?.error || 'Unknown error';
+              showAlert('errors.blacklist.removeError', 'error', '', { error: errorMsg });
             }
 
             return Promise.reject(error);
@@ -1006,7 +1023,7 @@ export function createBotSubStore(botId: string, botName: string) {
           this.updateBacktestResult(data.backtest_result);
         }
         if (data.status === 'error') {
-          showAlert(`Backtest failed: ${data.status_msg}.`, 'error');
+          showAlert('errors.backtest.failed', 'error', '', { status_msg: data.status_msg });
         }
       },
       async removeBacktest() {
@@ -1147,7 +1164,7 @@ export function createBotSubStore(botId: string, botName: string) {
         const msg: FTWsMessage = JSON.parse(event.data);
         switch (msg.type) {
           case FtWsMessageTypes.exception:
-            showAlert(`WSException: ${msg.data}`, 'error');
+            showAlert('errors.bot.wsException', 'error', '', { data: msg.data });
             break;
           case FtWsMessageTypes.whitelist:
             this.whitelist = msg.data;

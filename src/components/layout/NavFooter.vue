@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 const botStore = useBotStore();
 </script>
 
@@ -15,7 +18,7 @@ const botStore = useBotStore();
         as="router-link"
         class="align-items-center"
         to="/open_trades"
-        label="Trades"
+        :label="t('nav.openTrades')"
       >
         <template #icon>
           <i-mdi-folder-open height="24" width="24" />
@@ -29,7 +32,7 @@ const botStore = useBotStore();
         as="router-link"
         class="align-items-center"
         to="/trade_history"
-        label="History"
+        :label="t('nav.history')"
       >
         <template #icon>
           <i-mdi-folder-lock height="24" width="24" />
@@ -43,7 +46,7 @@ const botStore = useBotStore();
         as="router-link"
         class="align-items-center"
         to="/pairlist"
-        label="Pairlist"
+        :label="t('nav.pairlist')"
       >
         <template #icon>
           <i-mdi-view-list height="24" width="24" />
@@ -57,7 +60,7 @@ const botStore = useBotStore();
         as="router-link"
         class="align-items-center"
         to="/balance"
-        label="Balance"
+        :label="t('nav.balance')"
       >
         <template #icon>
           <i-mdi-bank height="24" width="24" />
@@ -71,7 +74,7 @@ const botStore = useBotStore();
         as="router-link"
         class="align-items-center"
         to="/dashboard"
-        label="Dashboard"
+        :label="t('nav.dashboard')"
       >
         <template #icon>
           <i-mdi-view-dashboard-outline height="24" width="24" />

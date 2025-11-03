@@ -8,6 +8,7 @@ import IconsResolve from 'unplugin-icons/resolver';
 import Icons from 'unplugin-icons/vite';
 import Components from 'unplugin-vue-components/vite';
 import tailwindcss from '@tailwindcss/vite';
+import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite';
 
 import { PrimeVueResolver } from '@primevue/auto-import-resolver';
 
@@ -37,10 +38,15 @@ export default defineConfig({
       compiler: 'vue3',
     }),
     AutoImport({
-      imports: ['vue', 'vue-router', '@vueuse/core', 'pinia'],
+      imports: ['vue', 'vue-router', '@vueuse/core', 'pinia', 'vue-i18n'],
       dts: 'src/auto-imports.d.ts',
       dirs: ['src/composables', 'src/stores', 'src/utils/**'],
       vueTemplate: true,
+    }),
+    VueI18nPlugin({
+      include: [resolve(__dirname, './src/locales/**/*.json')],
+      strictMessage: false,
+      escapeHtml: false,
     }),
     tailwindcss(),
   ],

@@ -7,23 +7,33 @@ export function showNotification(msg: FTWsMessage, botname: string) {
     switch (msg.type) {
       case FtWsMessageTypes.entryFill:
         console.log('entryFill', msg);
-        showAlert(
-          `Entry fill: ${msg.pair} ${msg.direction} at ${msg.open_rate}`,
-          'success',
-          botname,
-        );
+        showAlert('errors.notification.entryFill', 'success', botname, {
+          pair: msg.pair,
+          direction: msg.direction,
+          open_rate: msg.open_rate,
+        });
         break;
       case FtWsMessageTypes.exitFill:
         console.log('exitFill', msg);
-        showAlert(`Exit fill: ${msg.pair} ${msg.direction} ${msg.open_rate}`, 'success', botname);
+        showAlert('errors.notification.exitFill', 'success', botname, {
+          pair: msg.pair,
+          direction: msg.direction,
+          open_rate: msg.open_rate,
+        });
         break;
       case FtWsMessageTypes.exitCancel:
         console.log('exitCancel', msg);
-        showAlert(`Exit order cancelled for ${msg.pair} due to ${msg.reason}`, 'warn', botname);
+        showAlert('errors.notification.exitCancel', 'warn', botname, {
+          pair: msg.pair,
+          reason: msg.reason,
+        });
         break;
       case FtWsMessageTypes.entryCancel:
         console.log('entryCancel', msg);
-        showAlert(`Entry order cancelled for ${msg.pair} due to ${msg.reason}`, 'warn', botname);
+        showAlert('errors.notification.entryCancel', 'warn', botname, {
+          pair: msg.pair,
+          reason: msg.reason,
+        });
         break;
     }
   } else {

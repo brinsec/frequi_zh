@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { ThemeName } from '@/types';
+import { useI18n } from 'vue-i18n';
 
+const { t } = useI18n();
 const activeTheme = ref('');
 const settingsStore = useSettingsStore();
 
@@ -44,9 +46,9 @@ function toggleNight() {
 <template>
   <Button
     variant="link"
-    title="Toggle Night Mode"
+    :title="t('theme.toggleNight')"
     class="text-surface-200"
-    :label="showText ? 'Toggle Night Mode' : ''"
+    :label="showText ? t('theme.toggleNight') : ''"
     @click="toggleNight"
   >
     <template #icon>

@@ -49,14 +49,14 @@ function scrollToBottom() {
         id="refresh-logs"
         severity="secondary"
         size="small"
-        title="Reload Logs"
+        :title="$t('tooltips.logs.reloadLogs')"
         @click="refreshLogs"
       >
         <template #icon>
           <i-mdi-refresh />
         </template>
       </Button>
-      <Button size="small" title="Scroll to bottom" severity="secondary" @click="scrollToBottom">
+      <Button size="small" :title="$t('tooltips.logs.scrollToBottom')" severity="secondary" @click="scrollToBottom">
         <template #icon>
           <i-mdi-arrow-down-thick />
         </template>
