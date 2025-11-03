@@ -8,6 +8,7 @@ export const i18n = createI18n<[MessageSchema], 'en' | 'zh-CN'>({
   legacy: false,
   locale: 'en',
   fallbackLocale: 'en',
+  globalInjection: true,
   messages: {
     en,
     'zh-CN': zhCN,
