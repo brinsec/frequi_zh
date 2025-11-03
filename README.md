@@ -1,5 +1,7 @@
 # FreqUI
 
+English | [简体中文](README_zh-CN.md)
+
 [![Open in Visual Studio Code](https://img.shields.io/static/v1?logo=visualstudiocode&label=&message=Open%20in%20Visual%20Studio%20Code&labelColor=2c2c32&color=007acc&logoColor=007acc)](https://open.vscode.dev/freqtrade/frequi)
 [![Freqtrade CI](https://github.com/freqtrade/frequi/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/freqtrade/frequi/actions/)
 
@@ -115,3 +117,33 @@ pnpm run dev
 ```
 
 You now have useful vscode extensions, git support, your command history of the project.
+
+## Contributing to Documentation
+
+### Maintaining Multi-language Documentation
+
+FreqUI provides documentation in multiple languages. **English documentation is the source of truth**, and all updates should be made to the English documentation first.
+
+#### Workflow for updating documentation
+
+1. **Update English documentation**: Make changes to `README.md` or `docs/index.en.md`
+2. **Sync Chinese documentation**: Apply corresponding changes to `README_zh-CN.md` or `docs/index.zh-CN.md`
+3. **Keep technical terms consistent**: Use the following term conventions:
+   - Freqtrade → Freqtrade (keep in English)
+   - Bot → 机器人 (in Chinese)
+   - API → API (keep in English)
+   - Docker → Docker (keep in English)
+   - Trading → 交易 (in Chinese)
+   - Strategy → 策略 (in Chinese)
+   - Backtesting → 回测 (in Chinese)
+
+#### Validating Documentation
+
+Before committing, ensure:
+- Relative links work in both language versions
+- Code examples remain identical in both versions
+- Badges and external links function correctly
+- Run `pnpm run lint` to check markdown formatting
+- Run `pnpm run docs:check` to verify all i18n documentation files are present
+
+For more details, see the documentation guidelines in `docs/index.en.md`.
