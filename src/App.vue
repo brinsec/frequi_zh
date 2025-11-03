@@ -1,6 +1,11 @@
 <script setup lang="ts">
+import { useLocaleSync } from '@/composables/localeSync';
+
 const settingsStore = useSettingsStore();
 const colorStore = useColorStore();
+
+useLocaleSync();
+
 onMounted(() => {
   setTimezone(settingsStore.timezone);
   colorStore.updateProfitLossColor();

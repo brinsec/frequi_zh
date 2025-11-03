@@ -37,6 +37,7 @@ export const useSettingsStore = defineStore('uiSettings', {
       timeProfitPreference: TimeSummaryCols.abs_profit,
       multiPaneButtonsShowText: false,
       backtestAdditionalMetrics: ['profit_factor', 'expectancy'] as string[],
+      locale: 'zh-CN' as string,
     };
   },
   getters: {
@@ -61,6 +62,17 @@ export const useSettingsStore = defineStore('uiSettings', {
           //
         }
       }
+    },
+    initializeLocale() {
+      const navigatorLang = navigator.language || navigator.languages?.[0];
+      if (navigatorLang?.startsWith('zh') && !this.locale) {
+        this.locale = 'zh-CN';
+      } else if (!this.locale) {
+        this.locale = 'zh-CN';
+      }
+    },
+    setLocale(newLocale: string) {
+      this.locale = newLocale;
     },
   },
   persist: {
