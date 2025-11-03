@@ -1,3 +1,5 @@
+import { formatPrecision } from './intl';
+
 export function isNotUndefined<T>(val: T | undefined | null): val is T {
   return !(val === undefined || val === null);
 }
@@ -13,13 +15,7 @@ export function formatPercent(value: number, decimals = 3): string {
  * @returns Formatted string
  */
 export function formatPrice(value: number | null, decimals = 15): string {
-  // const format = new Intl.NumberFormat('', {maximumFractionDigits: decimals}
-  return isNotUndefined(value)
-    ? value.toLocaleString('fullwide', {
-        useGrouping: false,
-        maximumFractionDigits: decimals,
-      })
-    : 'N/A';
+  return isNotUndefined(value) ? formatPrecision(value, decimals, false) : 'N/A';
 }
 
 /**
@@ -60,8 +56,5 @@ export function formatDecimal(value: number | null): string {
   } else if (absValue < 100) {
     decimals = 3;
   }
-  return value.toLocaleString('fullwide', {
-    useGrouping: false,
-    maximumFractionDigits: decimals,
-  });
+  return formatPrecision(value, decimals, false);
 }

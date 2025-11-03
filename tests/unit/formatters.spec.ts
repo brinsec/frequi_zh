@@ -4,9 +4,14 @@ import {
   formatPriceCurrency,
   formatDecimal,
 } from '@/utils/formatters/numberformat';
-import { describe, it, expect } from 'vitest';
+import { setLocale } from '@/utils/formatters/intl';
+import { describe, it, expect, beforeEach } from 'vitest';
 
 describe('formatters.ts', () => {
+  beforeEach(() => {
+    // Ensure consistent locale for tests
+    setLocale('en-US');
+  });
   it('Format percent correctly', () => {
     expect(formatPercent(0.5)).toEqual('50.000%');
   });
@@ -48,5 +53,36 @@ describe('formatters.ts', () => {
     expect(formatDecimal(null)).toEqual('N/A');
     expect(formatDecimal(-0.001952123)).toEqual('-0.00195');
     expect(formatDecimal(-1051230.5123512)).toEqual('-1051230.51');
+  });
+
+  describe('Locale-aware formatting', () => {
+    it('formats with zh-CN locale', () => {
+      setLocale('zh-CN');
+      // Numbers should still format correctly with Chinese locale
+      expect(formatPrice(5123.5123512, 8)).toEqual('5123.5123512');
+      expect(formatPrice(5123.5123512, 3)).toEqual('5123.512');
+      expect(formatDecimal(5123.5123512)).toEqual('5123.51');
+      expect(formatDecimal(92.51245)).toEqual('92.512');
+    });
+
+    it('formats price currency with zh-CN locale', () => {
+      setLocale('zh-CN');
+      // Currency formatting with Chinese locale
+      expect(formatPriceCurrency(5123.551123, 'USDT', 3)).toEqual('5123.551 USDT');
+      expect(formatPriceCurrency(0.00001, 'BTC', 5)).toEqual('0.00001 BTC');
+    });
+
+    it('switches between locales correctly', () => {
+      setLocale('en-US');
+      const enResult = formatPrice(5123.5123512, 3);
+      expect(enResult).toEqual('5123.512');
+
+      setLocale('zh-CN');
+      const zhResult = formatPrice(5123.5123512, 3);
+      expect(zhResult).toEqual('5123.512');
+
+      // Both should produce same numeric result (no grouping)
+      expect(enResult).toEqual(zhResult);
+    });
   });
 });

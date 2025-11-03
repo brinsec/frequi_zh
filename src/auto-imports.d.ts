@@ -44,6 +44,7 @@ declare global {
   const dataZoomPartial: typeof import('./utils/charts/chartZoom')['dataZoomPartial']
   const dateFromString: typeof import('./utils/formatters/timeformat')['dateFromString']
   const dateStringToTimeRange: typeof import('./utils/formatters/timeformat')['dateStringToTimeRange']
+  const dateTimeFormat: typeof import('./utils/formatters/dateTimeFormat')['default']
   const debouncedRef: typeof import('@vueuse/core')['debouncedRef']
   const debouncedWatch: typeof import('@vueuse/core')['debouncedWatch']
   const deepClone: typeof import('./utils/deepClone')['deepClone']
@@ -58,12 +59,20 @@ declare global {
   const exportForTesting: typeof import('./utils/formatters/timeformat')['exportForTesting']
   const extendRef: typeof import('@vueuse/core')['extendRef']
   const findGridLayout: typeof import('./stores/layout')['findGridLayout']
+  const formatCurrency: typeof import('./utils/formatters/intl')['formatCurrency']
+  const formatDate: typeof import('./utils/formatters/intl')['formatDate']
   const formatDecimal: typeof import('./utils/formatters/numberformat')['formatDecimal']
-  const formatNumber: typeof import('./utils/formatters/numberformat')['formatNumber']
+  const formatNumber: typeof import('./utils/formatters/intl')['formatNumber']
   const formatObjectForTable: typeof import('./utils/objectToTableItems')['formatObjectForTable']
   const formatPercent: typeof import('./utils/formatters/numberformat')['formatPercent']
+  const formatPercentLocale: typeof import('./utils/formatters/intl')['formatPercentLocale']
+  const formatPrecision: typeof import('./utils/formatters/intl')['formatPrecision']
   const formatPrice: typeof import('./utils/formatters/numberformat')['formatPrice']
   const formatPriceCurrency: typeof import('./utils/formatters/numberformat')['formatPriceCurrency']
+  const formatTimestampDate: typeof import('./utils/formatters/dateTimeFormat')['formatTimestampDate']
+  const formatTimestampLocale: typeof import('./utils/formatters/dateTimeFormat')['formatTimestampLocale']
+  const formatTimestampStandard: typeof import('./utils/formatters/dateTimeFormat')['formatTimestampStandard']
+  const formatTimestampWithTimezone: typeof import('./utils/formatters/dateTimeFormat')['formatTimestampWithTimezone']
   const generateAreaCandleSeries: typeof import('./utils/charts/candleChartSeries')['generateAreaCandleSeries']
   const generateBacktestMetricRows: typeof import('./utils/backtestMetrics')['generateBacktestMetricRows']
   const generateBacktestSettingRows: typeof import('./utils/backtestMetrics')['generateBacktestSettingRows']
@@ -77,7 +86,11 @@ declare global {
   const getCurrentInstance: typeof import('vue')['getCurrentInstance']
   const getCurrentScope: typeof import('vue')['getCurrentScope']
   const getCurrentWatcher: typeof import('vue')['getCurrentWatcher']
+  const getDecimalSeparator: typeof import('./utils/formatters/intl')['getDecimalSeparator']
   const getDiffColumnsFromPlotConfig: typeof import('./utils/charts/areaPlotDataset')['getDiffColumnsFromPlotConfig']
+  const getGroupingSeparator: typeof import('./utils/formatters/intl')['getGroupingSeparator']
+  const getIntlTimezone: typeof import('./utils/formatters/intl')['getIntlTimezone']
+  const getLocale: typeof import('./utils/formatters/intl')['getLocale']
   const getTheme: typeof import('./utils/themes')['getTheme']
   const h: typeof import('vue')['h']
   const hasFeature: typeof import('./utils/features')['hasFeature']
@@ -87,6 +100,7 @@ declare global {
   const initBots: typeof import('./stores/ftbotwrapper')['initBots']
   const inject: typeof import('vue')['inject']
   const injectLocal: typeof import('@vueuse/core')['injectLocal']
+  const intl: typeof import('./utils/formatters/intl')['default']
   const isDefined: typeof import('@vueuse/core')['isDefined']
   const isNotUndefined: typeof import('./utils/formatters/numberformat')['isNotUndefined']
   const isProxy: typeof import('vue')['isProxy']
@@ -149,6 +163,8 @@ declare global {
   const resolveUnref: typeof import('@vueuse/core')['resolveUnref']
   const roundTimeframe: typeof import('./utils/roundTimeframe')['default']
   const setActivePinia: typeof import('pinia')['setActivePinia']
+  const setIntlTimezone: typeof import('./utils/formatters/intl')['setIntlTimezone']
+  const setLocale: typeof import('./utils/formatters/intl')['setLocale']
   const setMapStoreSuffix: typeof import('pinia')['setMapStoreSuffix']
   const setTimezone: typeof import('./utils/formatters/timeformat')['setTimezone']
   const shallowReactive: typeof import('vue')['shallowReactive']
@@ -456,6 +472,7 @@ declare module 'vue' {
     readonly dataZoomPartial: UnwrapRef<typeof import('./utils/charts/chartZoom')['dataZoomPartial']>
     readonly dateFromString: UnwrapRef<typeof import('./utils/formatters/timeformat')['dateFromString']>
     readonly dateStringToTimeRange: UnwrapRef<typeof import('./utils/formatters/timeformat')['dateStringToTimeRange']>
+    readonly dateTimeFormat: UnwrapRef<typeof import('./utils/formatters/dateTimeFormat')['default']>
     readonly debouncedRef: UnwrapRef<typeof import('@vueuse/core')['debouncedRef']>
     readonly debouncedWatch: UnwrapRef<typeof import('@vueuse/core')['debouncedWatch']>
     readonly deepClone: UnwrapRef<typeof import('./utils/deepClone')['deepClone']>
@@ -470,11 +487,20 @@ declare module 'vue' {
     readonly exportForTesting: UnwrapRef<typeof import('./utils/formatters/timeformat')['exportForTesting']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
     readonly findGridLayout: UnwrapRef<typeof import('./stores/layout')['findGridLayout']>
+    readonly formatCurrency: UnwrapRef<typeof import('./utils/formatters/intl')['formatCurrency']>
+    readonly formatDate: UnwrapRef<typeof import('./utils/formatters/intl')['formatDate']>
     readonly formatDecimal: UnwrapRef<typeof import('./utils/formatters/numberformat')['formatDecimal']>
+    readonly formatNumber: UnwrapRef<typeof import('./utils/formatters/intl')['formatNumber']>
     readonly formatObjectForTable: UnwrapRef<typeof import('./utils/objectToTableItems')['formatObjectForTable']>
     readonly formatPercent: UnwrapRef<typeof import('./utils/formatters/numberformat')['formatPercent']>
+    readonly formatPercentLocale: UnwrapRef<typeof import('./utils/formatters/intl')['formatPercentLocale']>
+    readonly formatPrecision: UnwrapRef<typeof import('./utils/formatters/intl')['formatPrecision']>
     readonly formatPrice: UnwrapRef<typeof import('./utils/formatters/numberformat')['formatPrice']>
     readonly formatPriceCurrency: UnwrapRef<typeof import('./utils/formatters/numberformat')['formatPriceCurrency']>
+    readonly formatTimestampDate: UnwrapRef<typeof import('./utils/formatters/dateTimeFormat')['formatTimestampDate']>
+    readonly formatTimestampLocale: UnwrapRef<typeof import('./utils/formatters/dateTimeFormat')['formatTimestampLocale']>
+    readonly formatTimestampStandard: UnwrapRef<typeof import('./utils/formatters/dateTimeFormat')['formatTimestampStandard']>
+    readonly formatTimestampWithTimezone: UnwrapRef<typeof import('./utils/formatters/dateTimeFormat')['formatTimestampWithTimezone']>
     readonly generateAreaCandleSeries: UnwrapRef<typeof import('./utils/charts/candleChartSeries')['generateAreaCandleSeries']>
     readonly generateBacktestMetricRows: UnwrapRef<typeof import('./utils/backtestMetrics')['generateBacktestMetricRows']>
     readonly generateBacktestSettingRows: UnwrapRef<typeof import('./utils/backtestMetrics')['generateBacktestSettingRows']>
@@ -486,7 +512,11 @@ declare module 'vue' {
     readonly getCurrentInstance: UnwrapRef<typeof import('vue')['getCurrentInstance']>
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
     readonly getCurrentWatcher: UnwrapRef<typeof import('vue')['getCurrentWatcher']>
+    readonly getDecimalSeparator: UnwrapRef<typeof import('./utils/formatters/intl')['getDecimalSeparator']>
     readonly getDiffColumnsFromPlotConfig: UnwrapRef<typeof import('./utils/charts/areaPlotDataset')['getDiffColumnsFromPlotConfig']>
+    readonly getGroupingSeparator: UnwrapRef<typeof import('./utils/formatters/intl')['getGroupingSeparator']>
+    readonly getIntlTimezone: UnwrapRef<typeof import('./utils/formatters/intl')['getIntlTimezone']>
+    readonly getLocale: UnwrapRef<typeof import('./utils/formatters/intl')['getLocale']>
     readonly h: UnwrapRef<typeof import('vue')['h']>
     readonly hasFeature: UnwrapRef<typeof import('./utils/features')['hasFeature']>
     readonly heikinAshiDataset: UnwrapRef<typeof import('./utils/charts/heikinAshiDataset')['heikinAshiDataset']>
@@ -495,6 +525,7 @@ declare module 'vue' {
     readonly initBots: UnwrapRef<typeof import('./stores/ftbotwrapper')['initBots']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
     readonly injectLocal: UnwrapRef<typeof import('@vueuse/core')['injectLocal']>
+    readonly intl: UnwrapRef<typeof import('./utils/formatters/intl')['default']>
     readonly isDefined: UnwrapRef<typeof import('@vueuse/core')['isDefined']>
     readonly isNotUndefined: UnwrapRef<typeof import('./utils/formatters/numberformat')['isNotUndefined']>
     readonly isProxy: UnwrapRef<typeof import('vue')['isProxy']>
@@ -555,6 +586,8 @@ declare module 'vue' {
     readonly resolveRef: UnwrapRef<typeof import('@vueuse/core')['resolveRef']>
     readonly roundTimeframe: UnwrapRef<typeof import('./utils/roundTimeframe')['default']>
     readonly setActivePinia: UnwrapRef<typeof import('pinia')['setActivePinia']>
+    readonly setIntlTimezone: UnwrapRef<typeof import('./utils/formatters/intl')['setIntlTimezone']>
+    readonly setLocale: UnwrapRef<typeof import('./utils/formatters/intl')['setLocale']>
     readonly setMapStoreSuffix: UnwrapRef<typeof import('pinia')['setMapStoreSuffix']>
     readonly setTimezone: UnwrapRef<typeof import('./utils/formatters/timeformat')['setTimezone']>
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>

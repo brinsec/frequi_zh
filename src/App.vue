@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { setLocale } from '@/utils/formatters/intl';
+
 const settingsStore = useSettingsStore();
 const colorStore = useColorStore();
 onMounted(() => {
   setTimezone(settingsStore.timezone);
+  setLocale(settingsStore.locale);
   colorStore.updateProfitLossColor();
 });
 watch(
@@ -10,6 +13,13 @@ watch(
   (tz) => {
     console.log('timezone changed', tz);
     setTimezone(tz);
+  },
+);
+watch(
+  () => settingsStore.locale,
+  (locale) => {
+    console.log('locale changed', locale);
+    setLocale(locale);
   },
 );
 </script>

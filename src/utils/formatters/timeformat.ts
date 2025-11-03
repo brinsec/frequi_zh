@@ -2,6 +2,7 @@ import { parse, toDate } from 'date-fns';
 import { format, toZonedTime, fromZonedTime } from 'date-fns-tz';
 import humanizeDuration from 'humanize-duration';
 import { isNotUndefined } from './numberformat';
+import { setIntlTimezone } from './intl';
 
 /** Parse date from string, returns date in UTC! */
 export function dateFromString(datestring: string, format: string): Date {
@@ -17,6 +18,8 @@ let locTimeZone = 'UTC';
  */
 export function setTimezone(tz: string) {
   locTimeZone = tz;
+  // Also update the intl timezone for consistency
+  setIntlTimezone(tz);
 }
 
 function getTimeZone(tz?: string): string {
