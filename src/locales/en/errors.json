@@ -1,0 +1,17 @@
+{
+  "general": {
+    "unknown": "An unknown error occurred",
+    "network": "Network error occurred",
+    "notFound": "Resource not found",
+    "unauthorized": "Unauthorized access",
+    "forbidden": "Access forbidden"
+  },
+  "bot": {
+    "connectionFailed": "Failed to connect to bot",
+    "loginExpired": "Login info expired, please login again"
+  },
+  "validation": {
+    "required": "This field is required",
+    "invalid": "Invalid value"
+  }
+}

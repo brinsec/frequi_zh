@@ -1,0 +1,53 @@
+export default {
+  app: {
+    title: 'freqUI',
+    name: 'Freqtrade UI',
+  },
+  nav: {
+    trade: '交易',
+    dashboard: '仪表板',
+    chart: '图表',
+    logs: '日志',
+    settings: '设置',
+    backtest: '回测',
+    downloadData: '下载数据',
+    pairlistConfig: '交易对配置',
+    openTrades: '交易',
+    history: '历史',
+    pairlist: '交易对列表',
+    balance: '余额',
+    version: '版本',
+    versionPrefix: '版本：',
+    logout: '退出登录',
+    lockLayout: '锁定动态布局',
+    resetLayout: '重置布局',
+    drawer: '菜单',
+  },
+  status: {
+    noBotSelected: '未选择机器人',
+    online: '在线',
+    offline: '离线',
+  },
+  theme: {
+    toggleNight: '切换夜间模式',
+  },
+  login: {
+    login: '登录',
+    loginToBot: '登录到您的机器人',
+  },
+  tooltip: {
+    confirmDialogDeactivated: '确认对话框已停用，强制退出将立即执行。请小心。',
+  },
+  general: {
+    delete: '删除此值。',
+    add: '添加新值',
+    edit: '编辑此{name}。',
+    duplicate: '复制{name}。',
+    deleteItem: '删除此{name}。',
+    addNew: '添加新{name}。',
+    abort: '取消',
+    cancel: '取消',
+    ok: '确定',
+    copied: '已复制！',
+  },
+};

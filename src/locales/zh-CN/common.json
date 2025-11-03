@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "Freqtrade UI",
+    "title": "freqUI"
+  },
+  "nav": {
+    "trade": "交易",
+    "dashboard": "仪表板",
+    "chart": "图表",
+    "logs": "日志",
+    "settings": "设置",
+    "backtest": "回测",
+    "downloadData": "下载数据",
+    "pairlistConfig": "交易对配置",
+    "openTrades": "交易",
+    "history": "历史",
+    "pairlist": "交易对列表",
+    "balance": "余额"
+  },
+  "menu": {
+    "version": "版本",
+    "settings": "设置",
+    "lockLayout": "锁定动态布局",
+    "resetLayout": "重置布局",
+    "logout": "退出"
+  },
+  "actions": {
+    "close": "关闭",
+    "cancel": "取消",
+    "save": "保存",
+    "edit": "编辑",
+    "delete": "删除",
+    "confirm": "确认",
+    "reset": "重置"
+  },
+  "status": {
+    "online": "在线",
+    "offline": "离线",
+    "noBot": "未选择机器人"
+  },
+  "theme": {
+    "toggleNight": "切换夜间模式"
+  }
+}

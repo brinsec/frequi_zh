@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "Freqtrade UI",
+    "title": "freqUI"
+  },
+  "nav": {
+    "trade": "Trade",
+    "dashboard": "Dashboard",
+    "chart": "Chart",
+    "logs": "Logs",
+    "settings": "Settings",
+    "backtest": "Backtest",
+    "downloadData": "Download Data",
+    "pairlistConfig": "Pairlist Config",
+    "openTrades": "Trades",
+    "history": "History",
+    "pairlist": "Pairlist",
+    "balance": "Balance"
+  },
+  "menu": {
+    "version": "Version",
+    "settings": "Settings",
+    "lockLayout": "Lock dynamic Layout",
+    "resetLayout": "Reset Layout",
+    "logout": "Logout"
+  },
+  "actions": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "reset": "Reset"
+  },
+  "status": {
+    "online": "Online",
+    "offline": "Offline",
+    "noBot": "No bot selected"
+  },
+  "theme": {
+    "toggleNight": "Toggle Night Mode"
+  }
+}
