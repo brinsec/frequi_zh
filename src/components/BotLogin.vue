@@ -21,6 +21,7 @@ const defaultURL = window.location.origin || 'http://localhost:3000';
 const router = useRouter();
 const route = useRoute();
 const botStore = useBotStore();
+const { t: $t } = useI18n();
 
 const nameState = ref<boolean>();
 const pwdState = ref<boolean>();
@@ -125,12 +126,10 @@ async function handleSubmit() {
     if (axios.isAxiosError(error) && error.response && error.response.status === 401) {
       nameState.value = false;
       pwdState.value = false;
-      errorMessage.value = 'Connected to bot, however Login failed, Username or Password wrong.';
+      errorMessage.value = $t('login.loginFailed');
     } else {
       urlState.value = false;
-      errorMessage.value = `Login failed.
-Please verify that the bot is running, the Bot API is enabled and the URL is reachable.
-You can verify this by navigating to ${auth.value.url}/api/v1/ping to make sure the bot API is reachable`;
+      errorMessage.value = $t('login.connectionFailed', { url: auth.value.url });
       if (auth.value.url !== window.location.origin) {
         errorMessageCORS.value = true;
       }
@@ -168,17 +167,17 @@ onMounted(() => {
 <template>
   <form ref="formRef" novalidate @submit.stop.prevent="handleSubmit" @reset="handleReset">
     <div class="mb-4">
-      <label for="name-input" class="block text-sm font-medium">Bot Name</label>
+      <label for="name-input" class="block text-sm font-medium">{{ $t('login.botName') }}</label>
       <InputText
         id="name-input"
         v-model="auth.botName"
-        placeholder="Bot Name"
+        :placeholder="$t('login.botName')"
         class="mt-1 block w-full"
         @keydown.enter="handleOk"
       />
     </div>
     <div class="mb-4">
-      <label for="url-input" class="block text-sm font-medium">API Url</label>
+      <label for="url-input" class="block text-sm font-medium">{{ $t('login.apiUrl') }}</label>
       <InputText
         id="url-input"
         v-model="auth.url"
@@ -188,13 +187,17 @@ onMounted(() => {
         class="mt-1 block w-full"
         @keydown.enter="handleOk"
       />
-      <span v-if="urlState === false" class="mt-2 text-sm text-red-500">API URL required</span>
+      <span v-if="urlState === false" class="mt-2 text-sm text-red-500">{{
+        $t('login.apiUrlRequired')
+      }}</span>
       <Message v-if="urlDuplicate" class="mt-2 text-sm" severity="warn">
-        This URL is already in use by another bot.
+        {{ $t('login.urlDuplicate') }}
       </Message>
     </div>
     <div class="mb-4">
-      <label for="username-input" class="block text-sm font-medium">Username</label>
+      <label for="username-input" class="block text-sm font-medium">{{
+        $t('login.username')
+      }}</label>
       <InputText
         id="username-input"
         v-model="auth.username"
@@ -205,11 +208,13 @@ onMounted(() => {
         @keydown.enter="handleOk"
       />
       <span v-if="nameState === false" class="mt-2 text-sm text-red-500">
-        Name and Password are required.
+        {{ $t('login.namePasswordRequired') }}
       </span>
     </div>
     <div class="mb-4">
-      <label for="password-input" class="block text-sm font-medium">Password</label>
+      <label for="password-input" class="block text-sm font-medium">{{
+        $t('login.password')
+      }}</label>
       <InputText
         id="password-input"
         v-model="auth.password"
@@ -219,32 +224,34 @@ onMounted(() => {
         class="mt-1 block w-full"
         @keydown.enter="handleOk"
       />
-      <span v-if="pwdState === false" class="mt-2 text-sm text-red-500"> Invalid Password </span>
+      <span v-if="pwdState === false" class="mt-2 text-sm text-red-500">
+        {{ $t('login.invalidPassword') }}
+      </span>
     </div>
     <div>
       <Message v-if="errorMessage" class="mt-2 text-sm whitespace-pre-line" severity="warn">
         {{ errorMessage }}
         <br />
         <span v-if="errorMessageCORS">
-          Please also check your bot's CORS configuration:
+          {{ $t('login.corsCheck') }}
           <a
             href="https://www.freqtrade.io/en/latest/rest-api/#cors"
             class="text-blue-500 underline"
-            >Freqtrade CORS documentation</a
+            >{{ $t('login.corsDocumentation') }}</a
           >
         </span>
       </Message>
     </div>
     <div class="flex justify-end gap-2 mt-4">
-      <Button label="Reset" severity="danger" type="reset" />
+      <Button :label="$t('general.reset')" severity="danger" type="reset" />
       <Button
         v-if="inModal"
-        label="Cancel"
+        :label="$t('general.cancel')"
         severity="secondary"
         type="button"
         @click="emitLoginResult(true)"
       />
-      <Button label="Submit" severity="primary" type="submit">
+      <Button :label="$t('login.submit')" severity="primary" type="submit">
         <template #icon>
           <i-mdi-login />
         </template>

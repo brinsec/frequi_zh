@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import type { AuthStorageWithBotId } from '@/types';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 withDefaults(
   defineProps<{
     loginText?: string;
   }>(),
   {
-    loginText: 'Login',
+    loginText: undefined,
   },
 );
 const loginViewOpen = ref(false);
@@ -31,12 +34,12 @@ defineExpose({
 <template>
   <div>
     <Button severity="secondary" @click="openLoginModal()"
-      ><i-mdi-login class="me-1" />{{ loginText }}</Button
+      ><i-mdi-login class="me-1" />{{ loginText || t('login.login') }}</Button
     >
     <Dialog
       id="modal-prevent-closing"
       v-model:visible="loginViewOpen"
-      header="Login to your bot"
+      :header="t('login.loginToBot')"
       :dismissable-mask="true"
     >
       <BotLogin

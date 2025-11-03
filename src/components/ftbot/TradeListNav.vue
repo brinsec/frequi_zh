@@ -13,13 +13,14 @@ const props = withDefaults(
 const emit = defineEmits<{ 'trade-select': [trade: Trade] }>();
 
 const botStore = useBotStore();
+const { t: $t } = useI18n();
 const selectedTrade = ref({} as Trade);
 const sortDescendingOrder = ref(true);
 const sortMethod = ref('openDate');
-const sortMethodOptions = [
-  { text: 'Open date', value: 'openDate' },
-  { text: 'Profit %', value: 'profit' },
-];
+const sortMethodOptions = computed(() => [
+  { text: $t('tradeNav.openDate'), value: 'openDate' },
+  { text: $t('tradeNav.profit'), value: 'profit' },
+]);
 
 const onTradeSelect = (trade: Trade) => {
   selectedTrade.value = trade;
@@ -46,7 +47,7 @@ watch(
 <template>
   <div>
     <div class="flex justify-center">
-      <span class="me-2">Sort by:</span>
+      <span class="me-2">{{ $t('tradeNav.sortBy') }}</span>
       <RadioButtonGroup v-model="sortMethod" :options="sortMethodOptions" name="radio-options">
         <div v-for="opt in sortMethodOptions" :key="opt.value" class="flex items-center">
           <RadioButton :id="`id-${opt.value}`" :value="opt.value" />
@@ -61,9 +62,9 @@ watch(
         severity="secondary"
         variant="text"
         class="w-full flex flex-wrap justify-center items-center"
-        :title="'Trade Navigation'"
+        :title="$t('tradeNav.title')"
         @click="sortDescendingOrder = !sortDescendingOrder"
-        >Trade Navigation {{ sortDescendingOrder ? '&#8595;' : '&#8593;' }}
+        >{{ $t('tradeNav.title') }} {{ sortDescendingOrder ? '&#8595;' : '&#8593;' }}
       </Button>
       <li
         v-for="(trade, i) in sortedTrades"
@@ -114,7 +115,7 @@ watch(
           </div>
         </Transition>
       </li>
-      <div v-if="trades.length === 0">No trades to show...</div>
+      <div v-if="trades.length === 0">{{ $t('tradeNav.emptyText') }}</div>
     </ul>
   </div>
 </template>

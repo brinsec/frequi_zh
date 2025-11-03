@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
 export interface MsgBoxObject {
   title: string;
   message: string;
@@ -32,12 +36,18 @@ defineExpose({ show });
     <template #footer>
       <Button
         class="min-w-30"
-        label="Cancel"
+        :label="t('general.cancel')"
         variant="outlined"
         severity="secondary"
         @click="showRef = false"
       />
-      <Button class="min-w-30" label="Ok" severity="primary" autofocus @click="msgBoxOK" />
+      <Button
+        class="min-w-30"
+        :label="t('general.ok')"
+        severity="primary"
+        autofocus
+        @click="msgBoxOK"
+      />
     </template>
   </Dialog>
 </template>
