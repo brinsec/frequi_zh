@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import {
   exportForTesting,
   timestampms,
@@ -11,12 +11,18 @@ import {
   dateFromString,
   timestampmsOrNa,
 } from '@/utils/formatters/timeformat';
+import { setLocale } from '@/utils/formatters/intl';
 
 const { getTimeZone } = exportForTesting;
 
 // 1651057500000 = 2022-04-27T11:05:00+00:00
 
 describe('timeformatter.ts', () => {
+  beforeEach(() => {
+    // Ensure consistent locale and timezone for tests
+    setLocale('en-US');
+    setTimezone('UTC');
+  });
   it('sets timezone correctly', () => {
     expect(getTimeZone()).toEqual('UTC');
     expect(getTimeZone(undefined)).toEqual('UTC');

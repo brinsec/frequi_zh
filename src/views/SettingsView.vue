@@ -6,6 +6,10 @@ const colorStore = useColorStore();
 const layoutStore = useLayoutStore();
 
 const timezoneOptions = ['UTC', Intl.DateTimeFormat().resolvedOptions().timeZone];
+const localeOptions = [
+  { value: 'en-US', label: 'English (US)' },
+  { value: 'zh-CN', label: '中文 (Chinese)' },
+];
 const openTradesOptions = [
   { value: OpenTradeVizOptions.showPill, text: 'Show pill in icon' },
   { value: OpenTradeVizOptions.asTitle, text: 'Show in title' },
@@ -77,6 +81,21 @@ const resetDynamicLayout = () => {
             />
             <small class="text-surface-600 dark:text-surface-400"
               >Select timezone (UTC is recommended as exchanges usually work in UTC)</small
+            >
+          </div>
+
+          <div class="space-y-1">
+            <label class="block text-sm">Locale</label>
+            <Select
+              v-model="settingsStore.locale"
+              :options="localeOptions"
+              option-label="label"
+              option-value="value"
+              class="w-full"
+              size="small"
+            />
+            <small class="text-surface-600 dark:text-surface-400"
+              >Select locale for number and date formatting</small
             >
           </div>
 

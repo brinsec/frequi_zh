@@ -22,6 +22,7 @@ export const useSettingsStore = defineStore('uiSettings', {
     return {
       openTradesInTitle: OpenTradeVizOptions.showPill as string,
       timezone: 'UTC',
+      locale: 'en-US',
       backgroundSync: true,
       currentTheme: 'dark' as ThemeName,
       _uiVersion: 'dev',
