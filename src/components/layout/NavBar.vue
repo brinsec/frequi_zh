@@ -5,7 +5,9 @@ import { useRoute } from 'vue-router';
 import Menu from 'primevue/menu';
 import type { MenuItem } from 'primevue/menuitem';
 import { breakpointsTailwind } from '@vueuse/core';
+import { useI18n } from 'vue-i18n';
 
+const { t } = useI18n();
 const botStore = useBotStore();
 
 const settingsStore = useSettingsStore();
@@ -55,7 +57,7 @@ const resetDynamicLayout = (): void => {
   }
 };
 const setTitle = () => {
-  let title = 'freqUI';
+  let title = t('app.title');
   if (settingsStore.openTradesInTitle === OpenTradeVizOptions.asTitle) {
     title = `(${botStore.activeBotorUndefined?.openTradeCount}) ${title}`;
   }
@@ -74,6 +76,7 @@ onBeforeUnmount(() => {
 onMounted(async () => {
   await settingsStore.loadUIVersion();
   pingInterval.value = window.setInterval(botStore.pingAll, 60000);
+  setTitle();
 });
 
 settingsStore.$subscribe((_, state) => {
@@ -97,6 +100,11 @@ watch(
       setTitle();
     }
   },
+);
+
+watch(
+  () => settingsStore.locale,
+  () => setTitle(),
 );
 
 // Navigation items array
