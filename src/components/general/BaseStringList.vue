@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 const values = defineModel<string[]>({ required: true });
 withDefaults(
   defineProps<{
@@ -25,7 +28,7 @@ withDefaults(
         <Button
           severity="secondary"
           variant="outlined"
-          title="Delete this value."
+          :title="t('general.delete')"
           class="flex align-items-center justify-content-center"
           @click="values.splice(idx, 1)"
         >
@@ -36,7 +39,7 @@ withDefaults(
       </div>
     </div>
     <Button
-      :title="`Add new value`"
+      :title="t('general.add')"
       severity="secondary"
       class="mt-auto flex align-items-center justify-content-center"
       @click="values.push('')"

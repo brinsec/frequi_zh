@@ -2,9 +2,11 @@ import { createI18n } from 'vue-i18n';
 import en from './locales/en';
 import zhCN from './locales/zh-CN';
 
-export const i18n = createI18n({
+type MessageSchema = typeof en;
+
+export const i18n = createI18n<[MessageSchema], 'en' | 'zh-CN'>({
   legacy: false,
-  locale: 'zh-CN',
+  locale: 'en',
   fallbackLocale: 'en',
   messages: {
     en,
