@@ -1,0 +1,20 @@
+{
+  "bot": {
+    "online": "Bot is online and connected",
+    "offline": "Bot is offline or disconnected",
+    "autoRefresh": "Enable automatic data refresh",
+    "editBot": "Edit bot settings",
+    "deleteBot": "Remove bot from list",
+    "loginAgain": "Login to this bot again"
+  },
+  "layout": {
+    "resetLayout": "Reset the current page layout to default",
+    "lockLayout": "Lock the layout to prevent accidental changes"
+  },
+  "theme": {
+    "toggleNightMode": "Switch between light and dark theme"
+  },
+  "confirmDialog": {
+    "deactivated": "Confirm dialog deactivated, Forced exits will be executed immediately. Be careful."
+  }
+}
