@@ -1,0 +1,17 @@
+{
+  "general": {
+    "unknown": "发生未知错误",
+    "network": "发生网络错误",
+    "notFound": "未找到资源",
+    "unauthorized": "未授权访问",
+    "forbidden": "访问被禁止"
+  },
+  "bot": {
+    "connectionFailed": "连接机器人失败",
+    "loginExpired": "登录信息已过期，请重新登录"
+  },
+  "validation": {
+    "required": "此字段为必填项",
+    "invalid": "值无效"
+  }
+}
