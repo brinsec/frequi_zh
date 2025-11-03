@@ -1,8 +1,13 @@
+import errors from './zh-CN/errors.json';
+import tooltips from './zh-CN/tooltips.json';
+
 export default {
   app: {
     title: 'freqUI',
     name: 'Freqtrade UI',
   },
+  errors,
+  tooltips,
   nav: {
     trade: '交易',
     dashboard: '仪表板',

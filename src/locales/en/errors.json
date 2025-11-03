@@ -6,12 +6,76 @@
     "unauthorized": "Unauthorized access",
     "forbidden": "Access forbidden"
   },
+  "http": {
+    "unauthorized": "Unauthorized - Invalid credentials",
+    "forbidden": "Access forbidden",
+    "notFound": "Resource not found",
+    "timeout": "Request timeout - Server took too long to respond",
+    "serverError": "Internal server error",
+    "badGateway": "Bad gateway",
+    "serviceUnavailable": "Service temporarily unavailable"
+  },
   "bot": {
+    "offline": "Bot is offline",
     "connectionFailed": "Failed to connect to bot",
-    "loginExpired": "Login info expired, please login again"
+    "loginExpired": "Login info expired, please login again",
+    "loginFailed": "Connected to bot, however Login failed, Username or Password wrong.",
+    "apiError": "Bot API error occurred",
+    "startFailed": "Error starting bot.",
+    "stopFailed": "Error stopping bot.",
+    "stopBuyFailed": "Error calling stopbuy.",
+    "reloadFailed": "Error reloading.",
+    "wsException": "WebSocket Exception: {data}"
   },
   "validation": {
     "required": "This field is required",
-    "invalid": "Invalid value"
+    "invalid": "Invalid value",
+    "apiUrlRequired": "API URL required",
+    "urlDuplicate": "This URL is already in use by another bot.",
+    "namePasswordRequired": "Name and Password are required.",
+    "invalidPassword": "Invalid Password"
+  },
+  "login": {
+    "connectionError": "Login failed.\nPlease verify that the bot is running, the Bot API is enabled and the URL is reachable.\nYou can verify this by navigating to {url}/api/v1/ping to make sure the bot API is reachable",
+    "corsWarning": "Please also check your bot's CORS configuration:"
+  },
+  "history": {
+    "fetchError": "Error fetching history",
+    "fetchErrorDetail": "Error fetching history: {detail}"
+  },
+  "lock": {
+    "deleteSuccess": "Deleted Lock {lockid}.",
+    "deleteFailed": "Failed to delete lock {lockid}"
+  },
+  "trade": {
+    "deleteSuccess": "Deleted Trade {tradeid}",
+    "deleteFailed": "Failed to delete trade {tradeid}",
+    "cancelSuccess": "Canceled open order for {tradeid}",
+    "cancelFailed": "Failed to cancel open order {tradeid}",
+    "reloadFailed": "Failed to reload trade {tradeid}",
+    "exitSuccess": "Exit order for {tradeid} created",
+    "exitFailed": "Failed to create exit order for {tradeid}",
+    "entrySuccess": "Order for {pair} created.",
+    "entryFailed": "Error occurred entering: '{error}'"
+  },
+  "blacklist": {
+    "addSuccess": "Pair {blacklist} added.",
+    "addPairError": "Error while adding pair {pair} to Blacklist: {error_msg}",
+    "addError": "Error occurred while adding pairs to Blacklist: '{error}'",
+    "removeSuccess": "Pair {pairs} removed.",
+    "removePairError": "Error while removing pair {pair} from Blacklist: {error_msg}",
+    "removeError": "Error occurred while removing pairs from Blacklist: '{error}'"
+  },
+  "backtest": {
+    "failed": "Backtest failed: {status_msg}."
+  },
+  "backgroundJob": {
+    "statusFailed": "Failed to get background job status"
+  },
+  "notification": {
+    "entryFill": "Entry fill: {pair} {direction} at {open_rate}",
+    "exitFill": "Exit fill: {pair} {direction} at {open_rate}",
+    "exitCancel": "Exit order cancelled for {pair} due to {reason}",
+    "entryCancel": "Entry order cancelled for {pair} due to {reason}"
   }
 }

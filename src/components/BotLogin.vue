@@ -2,7 +2,10 @@
 import type { AuthPayload, AuthStorageWithBotId } from '@/types';
 
 import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import axios from 'axios';
+
+const { t: $t } = useI18n();
 
 const props = withDefaults(
   defineProps<{
@@ -126,10 +129,10 @@ async function handleSubmit() {
     if (axios.isAxiosError(error) && error.response && error.response.status === 401) {
       nameState.value = false;
       pwdState.value = false;
-      errorMessage.value = $t('login.loginFailed');
+      errorMessage.value = $t('errors.bot.loginFailed');
     } else {
       urlState.value = false;
-      errorMessage.value = $t('login.connectionFailed', { url: auth.value.url });
+      errorMessage.value = $t('errors.login.connectionError', { url: auth.value.url });
       if (auth.value.url !== window.location.origin) {
         errorMessageCORS.value = true;
       }
@@ -188,10 +191,10 @@ onMounted(() => {
         @keydown.enter="handleOk"
       />
       <span v-if="urlState === false" class="mt-2 text-sm text-red-500">{{
-        $t('login.apiUrlRequired')
+        $t('errors.validation.apiUrlRequired')
       }}</span>
       <Message v-if="urlDuplicate" class="mt-2 text-sm" severity="warn">
-        {{ $t('login.urlDuplicate') }}
+        {{ $t('errors.validation.urlDuplicate') }}
       </Message>
     </div>
     <div class="mb-4">
@@ -208,7 +211,7 @@ onMounted(() => {
         @keydown.enter="handleOk"
       />
       <span v-if="nameState === false" class="mt-2 text-sm text-red-500">
-        {{ $t('login.namePasswordRequired') }}
+        {{ $t('errors.validation.namePasswordRequired') }}
       </span>
     </div>
     <div class="mb-4">
@@ -225,7 +228,7 @@ onMounted(() => {
         @keydown.enter="handleOk"
       />
       <span v-if="pwdState === false" class="mt-2 text-sm text-red-500">
-        {{ $t('login.invalidPassword') }}
+        {{ $t('errors.validation.invalidPassword') }}
       </span>
     </div>
     <div>
@@ -233,7 +236,7 @@ onMounted(() => {
         {{ errorMessage }}
         <br />
         <span v-if="errorMessageCORS">
-          {{ $t('login.corsCheck') }}
+          {{ $t('errors.login.corsWarning') }}
           <a
             href="https://www.freqtrade.io/en/latest/rest-api/#cors"
             class="text-blue-500 underline"

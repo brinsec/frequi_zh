@@ -16,5 +16,9 @@
   },
   "confirmDialog": {
     "deactivated": "Confirm dialog deactivated, Forced exits will be executed immediately. Be careful."
+  },
+  "logs": {
+    "reloadLogs": "Reload Logs",
+    "scrollToBottom": "Scroll to bottom"
   }
 }

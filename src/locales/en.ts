@@ -1,8 +1,13 @@
+import errors from './en/errors.json';
+import tooltips from './en/tooltips.json';
+
 export default {
   app: {
     title: 'freqUI',
     name: 'Freqtrade UI',
   },
+  errors,
+  tooltips,
   nav: {
     trade: 'Trade',
     dashboard: 'Dashboard',
