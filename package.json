@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "test:e2e-chromium": "playwright test --project=chromium",
     "test:e2e-msedge": "playwright test --project=msedge",
-    "test:e2e-firefox": "playwright test --project=firefox"
+    "test:e2e-firefox": "playwright test --project=firefox",
+    "i18n:check": "node scripts/i18n-check.js"
   },
   "dependencies": {
     "@noction/vue-draggable-grid": "1.9.16",
@@ -35,6 +36,7 @@
     "sortablejs": "^1.15.6",
     "vue": "^3.5.22",
     "vue-echarts": "^8.0.1",
+    "vue-i18n": "^9.14.0",
     "vue-router": "^4.6.3"
   },
   "devDependencies": {
