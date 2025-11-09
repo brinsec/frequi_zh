@@ -1,0 +1,20 @@
+{
+  "login": {
+    "title": "Freqtrade bot Login",
+    "botName": "Bot Name",
+    "apiUrl": "API Url",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Submit",
+    "failed": "Login failed.",
+    "apiUrlRequired": "API Url required",
+    "nameAndPasswordRequired": "Name and Password are required.",
+    "invalidPassword": "Invalid Password",
+    "connectedFailed": "Connected to bot, however Login failed,"
+  },
+  "common": {
+    "noBotSelected": "No bot selected",
+    "addNewBot": "Add new Bot",
+    "logout": "Logout"
+  }
+}

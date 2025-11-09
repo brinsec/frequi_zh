@@ -1,0 +1,20 @@
+{
+  "login": {
+    "title": "Freqtrade机器人登录",
+    "botName": "机器人名称",
+    "apiUrl": "API 地址",
+    "username": "用户名",
+    "password": "密码",
+    "submit": "提交",
+    "failed": "登录失败。",
+    "apiUrlRequired": "需要API地址",
+    "nameAndPasswordRequired": "需要名称和密码。",
+    "invalidPassword": "密码错误",
+    "connectedFailed": "已连接到机器人，但登录失败"
+  },
+  "common": {
+    "noBotSelected": "未选择机器人",
+    "addNewBot": "添加新机器人",
+    "logout": "登出"
+  }
+}

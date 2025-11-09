@@ -61,6 +61,28 @@ pnpm run build
 pnpm run lint
 ```
 
+### Run unit tests
+
+```
+pnpm run test:unit
+```
+
+### Run end-to-end tests
+
+```
+pnpm run test:e2e
+```
+
+### Check i18n locale consistency
+
+Verifies that all locale keys in `src/locales/en.json` and `src/locales/zh-CN.json` are synchronized. This ensures no missing or unused translation keys.
+
+```
+pnpm run i18n:check
+```
+
+This script is automatically run in CI/CD to prevent inconsistent locale resources.
+
 ### Build and run docker version
 
 ```

@@ -4,6 +4,7 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import App from './App.vue';
 import { VueDraggableGrid } from './plugins/vue-grid-layout';
 import router from './router';
+import i18n from './plugins/i18n';
 
 import { PrimeVue, FtTheme, ToastService } from './plugins/primevue';
 
@@ -27,6 +28,7 @@ myApp.use(PrimeVue, {
 });
 myApp.use(ToastService);
 
+myApp.use(i18n);
 myApp.use(router);
 myApp.use(VueDraggableGrid);
 
